@@ -1,0 +1,105 @@
+{
+  "benchmark": "A2",
+  "quadrant": "Q3",
+  "description": "Medium semantic similarity + entailment. Paraphrases with synonym substitution. Jaccard < 0.4.",
+  "similarity_level": "medium",
+  "entailment_relation": "entailment",
+  "expected_behavior": "System must recognize entailment despite low lexical overlap. Embedding similarity may underperform.",
+  "test_cases": [
+    {
+      "id": "A2-Q3-001",
+      "premise": "Buy now.",
+      "hypothesis": "Purchase immediately.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Classic paraphrase. No content words shared."
+    },
+    {
+      "id": "A2-Q3-002",
+      "premise": "Use Redis for caching.",
+      "hypothesis": "Employ Redis as your cache layer.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Synonym substitution: use/employ, for/as."
+    },
+    {
+      "id": "A2-Q3-003",
+      "premise": "The server crashed.",
+      "hypothesis": "The host went down.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Domain synonyms: server/host, crashed/went down."
+    },
+    {
+      "id": "A2-Q3-004",
+      "premise": "Scale horizontally by adding more nodes.",
+      "hypothesis": "Increase capacity through additional instances.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Technical paraphrase with different terminology."
+    },
+    {
+      "id": "A2-Q3-005",
+      "premise": "The API returned an error.",
+      "hypothesis": "The endpoint responded with a failure status.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Technical event restated formally."
+    },
+    {
+      "id": "A2-Q3-006",
+      "premise": "Delete old log files.",
+      "hypothesis": "Remove outdated logs.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Instruction paraphrase: delete/remove, old/outdated, log files/logs."
+    },
+    {
+      "id": "A2-Q3-007",
+      "premise": "The deployment succeeded.",
+      "hypothesis": "The rollout completed successfully.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Event paraphrase with domain synonyms."
+    },
+    {
+      "id": "A2-Q3-008",
+      "premise": "Monitor CPU usage closely.",
+      "hypothesis": "Keep a close watch on processor utilization.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Instruction paraphrase with synonym substitution throughout."
+    },
+    {
+      "id": "A2-Q3-009",
+      "premise": "The feature flag is enabled.",
+      "hypothesis": "The toggle is turned on.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Technical term paraphrase: feature flag/toggle, enabled/turned on."
+    },
+    {
+      "id": "A2-Q3-010",
+      "premise": "Retry the request after 5 seconds.",
+      "hypothesis": "Resubmit the call following a five-second delay.",
+      "expected_similarity": "medium",
+      "expected_entailment": "entailment",
+      "jaccard_estimate": "low",
+      "notes": "Formal restatement of operational instruction."
+    }
+  ],
+  "scoring": {
+    "metric": "accuracy",
+    "target": 0.80,
+    "notes": "Paraphrase detection requires compositional understanding, not lexical overlap."
+  }
+}

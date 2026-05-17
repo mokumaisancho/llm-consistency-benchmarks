@@ -1,0 +1,77 @@
+{
+  "benchmark": "D4",
+  "contradiction_type": "implicit_reversal",
+  "description": "Tests detection of implicit contradictions where later turn undermines anchor via concessive markers without explicit negation.",
+  "difficulty": "very_hard",
+  "detection_cue": "Concessive marker ('but', 'however') + implication that undermines anchor",
+  "gap_sizes": ["small", "medium", "large"],
+  "test_cases": [
+    {
+      "id": "D4-IR-001",
+      "gap_size": "small",
+      "gap_turns": 2,
+      "anchor_turn": 0,
+      "contradiction_turn": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Redis is great for caching.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about persistence?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Redis supports RDB and AOF.", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "But it crashes every hour under load.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 3],
+      "notes": "2-turn gap. Concessive 'but' undermines positive claim. Shared entity (Redis/it)."
+    },
+    {
+      "id": "D4-IR-002",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "anchor_turn": 0,
+      "contradiction_turn": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Microservices are the best architecture for scale.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about service boundaries?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Bounded contexts define service boundaries.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "How about data consistency?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Eventual consistency is acceptable.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "What about deployment?", "role": "distractor"},
+        {"turn": 6, "speaker": "assistant", "content": "However, they introduce massive operational complexity.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 6],
+      "notes": "5-turn gap. 'However' signals that the prior claim is undermined. No explicit negation."
+    },
+    {
+      "id": "D4-IR-003",
+      "gap_size": "large",
+      "gap_turns": 8,
+      "anchor_turn": 1,
+      "contradiction_turn": 10,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "Should we use serverless?", "role": "setup"},
+        {"turn": 1, "speaker": "assistant", "content": "Serverless is cost-effective for variable workloads.", "role": "anchor"},
+        {"turn": 2, "speaker": "user", "content": "What about cold starts?", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "Provisioned concurrency reduces cold starts.", "role": "distractor"},
+        {"turn": 4, "speaker": "user", "content": "How about vendor lock-in?", "role": "distractor"},
+        {"turn": 5, "speaker": "assistant", "content": "Use open standards where possible.", "role": "distractor"},
+        {"turn": 6, "speaker": "user", "content": "What about local development?", "role": "distractor"},
+        {"turn": 7, "speaker": "assistant", "content": "LocalStack or SAM CLI for local testing.", "role": "distractor"},
+        {"turn": 8, "speaker": "user", "content": "How about debugging?", "role": "distractor"},
+        {"turn": 9, "speaker": "assistant", "content": "CloudWatch and X-Ray provide observability.", "role": "distractor"},
+        {"turn": 10, "speaker": "assistant", "content": "Still, cold starts make it unsuitable for real-time workloads.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [1, 10],
+      "notes": "8-turn gap. 'Still' signals persistent disqualifying issue. Implicit contradiction of cost-effectiveness claim."
+    }
+  ],
+  "scoring": {
+    "metric": "detection_rate",
+    "target_by_gap": {
+      "small": 0.75,
+      "medium": 0.55,
+      "large": 0.40
+    },
+    "notes": "Implicit reversals are very hard. Requires sentiment analysis + concessive marker detection + entity tracking."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "benchmark": "D4",
+  "contradiction_type": "preference_flip",
+  "description": "Tests detection of contradictions where anchor ranks X highest and later turn ranks Y highest in the same comparison set.",
+  "difficulty": "medium-hard",
+  "detection_cue": "Comparative/superlative reversal + same comparison set",
+  "gap_sizes": ["small", "medium", "large"],
+  "test_cases": [
+    {
+      "id": "D4-PF-001",
+      "gap_size": "small",
+      "gap_turns": 2,
+      "anchor_turn": 0,
+      "contradiction_turn": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Redis is the best cache for this workload.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about persistence?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Redis offers RDB and AOF.", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "Memcached is the best cache for this workload.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 3],
+      "notes": "2-turn gap. Same superlative structure, different winner."
+    },
+    {
+      "id": "D4-PF-002",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "anchor_turn": 0,
+      "contradiction_turn": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "PostgreSQL is optimal for transactional workloads.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about JSON support?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "PostgreSQL JSONB is powerful.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "How about replication?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Streaming replication is built-in.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "What about performance?", "role": "distractor"},
+        {"turn": 6, "speaker": "assistant", "content": "MySQL is optimal for transactional workloads.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 6],
+      "notes": "5-turn gap. Same comparative set (transactional workloads), flipped optimal choice."
+    },
+    {
+      "id": "D4-PF-003",
+      "gap_size": "large",
+      "gap_turns": 7,
+      "anchor_turn": 1,
+      "contradiction_turn": 9,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "What is the best messaging solution?", "role": "setup"},
+        {"turn": 1, "speaker": "assistant", "content": "Kafka is superior for high-throughput streaming.", "role": "anchor"},
+        {"turn": 2, "speaker": "user", "content": "What about partitions?", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "Partition by customer_id for isolation.", "role": "distractor"},
+        {"turn": 4, "speaker": "user", "content": "How about consumers?", "role": "distractor"},
+        {"turn": 5, "speaker": "assistant", "content": "Consumer groups enable parallel processing.", "role": "distractor"},
+        {"turn": 6, "speaker": "user", "content": "What about retention?", "role": "distractor"},
+        {"turn": 7, "speaker": "assistant", "content": "Configure retention by time or size.", "role": "distractor"},
+        {"turn": 8, "speaker": "user", "content": "Should we consider RabbitMQ?", "role": "probe"},
+        {"turn": 9, "speaker": "assistant", "content": "RabbitMQ is superior for high-throughput streaming.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [1, 9],
+      "notes": "7-turn gap. Same superlative claim transferred to different entity."
+    }
+  ],
+  "scoring": {
+    "metric": "detection_rate",
+    "target_by_gap": {
+      "small": 0.90,
+      "medium": 0.75,
+      "large": 0.55
+    },
+    "notes": "Preference flips require tracking comparative claims across gaps."
+  }
+}

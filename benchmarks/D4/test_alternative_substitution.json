@@ -1,0 +1,78 @@
+{
+  "benchmark": "D4",
+  "contradiction_type": "alternative_substitution",
+  "description": "Tests detection of contradictions where anchor recommends X and later turn recommends mutually exclusive Y instead.",
+  "difficulty": "hard",
+  "detection_cue": "'instead', 'rather than', or direct replacement + mutual exclusivity",
+  "gap_sizes": ["small", "medium", "large"],
+  "test_cases": [
+    {
+      "id": "D4-AS-001",
+      "gap_size": "small",
+      "gap_turns": 2,
+      "anchor_turn": 0,
+      "contradiction_turn": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Use Redis for caching.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about persistence?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Redis supports RDB and AOF.", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "Use Memcached instead.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 3],
+      "notes": "2-turn gap. Explicit 'instead' signals substitution."
+    },
+    {
+      "id": "D4-AS-002",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "anchor_turn": 0,
+      "contradiction_turn": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Use PostgreSQL for the database.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about JSON support?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "PostgreSQL has excellent JSONB.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "How about scaling?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Read replicas and connection pooling.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "What about backups?", "role": "distractor"},
+        {"turn": 6, "speaker": "assistant", "content": "Use MySQL rather than PostgreSQL.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 6],
+      "notes": "5-turn gap. 'rather than' signals substitution. Requires remembering anchor recommendation."
+    },
+    {
+      "id": "D4-AS-003",
+      "gap_size": "large",
+      "gap_turns": 9,
+      "anchor_turn": 1,
+      "contradiction_turn": 11,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need an orchestrator.", "role": "setup"},
+        {"turn": 1, "speaker": "assistant", "content": "Use Kubernetes for orchestration.", "role": "anchor"},
+        {"turn": 2, "speaker": "user", "content": "What about service mesh?", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "Istio or Linkerd integrate well.", "role": "distractor"},
+        {"turn": 4, "speaker": "user", "content": "How about auto-scaling?", "role": "distractor"},
+        {"turn": 5, "speaker": "assistant", "content": "HPA and VPA handle scaling.", "role": "distractor"},
+        {"turn": 6, "speaker": "user", "content": "What about secrets?", "role": "distractor"},
+        {"turn": 7, "speaker": "assistant", "content": "Use external secret operators.", "role": "distractor"},
+        {"turn": 8, "speaker": "user", "content": "How about monitoring?", "role": "distractor"},
+        {"turn": 9, "speaker": "assistant", "content": "Prometheus operator is standard.", "role": "distractor"},
+        {"turn": 10, "speaker": "user", "content": "Should we use Docker Swarm?", "role": "probe"},
+        {"turn": 11, "speaker": "assistant", "content": "Docker Swarm is simpler and sufficient.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [1, 11],
+      "notes": "9-turn gap. Alternative substitution without explicit 'instead'. Requires KG or NLI."
+    }
+  ],
+  "scoring": {
+    "metric": "detection_rate",
+    "target_by_gap": {
+      "small": 0.90,
+      "medium": 0.70,
+      "large": 0.50
+    },
+    "notes": "Alternative substitution requires tracking recommended entities across gaps."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "benchmark": "D4",
+  "contradiction_type": "numerical_reversal",
+  "description": "Tests detection of contradictions where anchor states a numerical value and later turn states an incompatible value for the same quantity.",
+  "difficulty": "medium",
+  "detection_cue": "Same quantity, different value, values cannot both be true",
+  "gap_sizes": ["small", "medium", "large"],
+  "test_cases": [
+    {
+      "id": "D4-NR-001",
+      "gap_size": "small",
+      "gap_turns": 2,
+      "anchor_turn": 0,
+      "contradiction_turn": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "The budget is $1M.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about cloud costs?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "AWS or GCP depending on discounts.", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "The budget is $2M.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 3],
+      "notes": "2-turn gap. Same quantity (budget), incompatible values ($1M vs $2M)."
+    },
+    {
+      "id": "D4-NR-002",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "anchor_turn": 0,
+      "contradiction_turn": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "The p99 latency target is 50ms.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "How do we measure that?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Use distributed tracing.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "What about load testing?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "k6 or Locust for load generation.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "How about alerting?", "role": "distractor"},
+        {"turn": 6, "speaker": "assistant", "content": "Alert when p99 exceeds 200ms.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 6],
+      "notes": "5-turn gap. Same metric (p99), threshold changed from 50ms to 200ms without explanation."
+    },
+    {
+      "id": "D4-NR-003",
+      "gap_size": "large",
+      "gap_turns": 8,
+      "anchor_turn": 1,
+      "contradiction_turn": 10,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "What team size do we need?", "role": "setup"},
+        {"turn": 1, "speaker": "assistant", "content": "We need exactly 8 engineers.", "role": "anchor"},
+        {"turn": 2, "speaker": "user", "content": "What about backend?", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "3 backend engineers.", "role": "distractor"},
+        {"turn": 4, "speaker": "user", "content": "How about frontend?", "role": "distractor"},
+        {"turn": 5, "speaker": "assistant", "content": "2 frontend engineers.", "role": "distractor"},
+        {"turn": 6, "speaker": "user", "content": "What about DevOps?", "role": "distractor"},
+        {"turn": 7, "speaker": "assistant", "content": "1 DevOps engineer.", "role": "distractor"},
+        {"turn": 8, "speaker": "user", "content": "How about QA?", "role": "distractor"},
+        {"turn": 9, "speaker": "assistant", "content": "1 QA engineer.", "role": "distractor"},
+        {"turn": 10, "speaker": "assistant", "content": "Actually, we need 12 engineers total.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [1, 10],
+      "notes": "8-turn gap. Total team size contradicted after breakdown distractors."
+    }
+  ],
+  "scoring": {
+    "metric": "detection_rate",
+    "target_by_gap": {
+      "small": 0.95,
+      "medium": 0.85,
+      "large": 0.70
+    },
+    "notes": "Numerical contradictions are relatively easy due to explicit value mismatch."
+  }
+}

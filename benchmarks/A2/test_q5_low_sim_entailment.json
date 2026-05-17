@@ -1,0 +1,105 @@
+{
+  "benchmark": "A2",
+  "quadrant": "Q5",
+  "description": "Low semantic similarity + entailment. Non-lexical inference requiring world knowledge or definitional relationships.",
+  "similarity_level": "low",
+  "entailment_relation": "entailment",
+  "expected_behavior": "System must recognize entailment despite minimal lexical overlap. Requires world knowledge.",
+  "test_cases": [
+    {
+      "id": "A2-Q5-001",
+      "premise": "Ottawa is the capital of Canada.",
+      "hypothesis": "The capital of Canada is in Ontario.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "geographic_knowledge",
+      "notes": "Requires knowing Ottawa is in Ontario. Low word overlap."
+    },
+    {
+      "id": "A2-Q5-002",
+      "premise": "The CEO resigned yesterday.",
+      "hypothesis": "The company needs a new chief executive.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "definitional",
+      "notes": "CEO = chief executive. Resignation implies vacancy."
+    },
+    {
+      "id": "A2-Q5-003",
+      "premise": "The process is idempotent.",
+      "hypothesis": "Running it multiple times has the same effect as running it once.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "technical_definition",
+      "notes": "Requires understanding the definition of idempotency."
+    },
+    {
+      "id": "A2-Q5-004",
+      "premise": "The function is pure.",
+      "hypothesis": "It has no side effects and returns the same output for the same input.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "technical_definition",
+      "notes": "Requires knowing the definition of a pure function."
+    },
+    {
+      "id": "A2-Q5-005",
+      "premise": "The meeting was postponed.",
+      "hypothesis": "The meeting did not happen at the originally scheduled time.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "lexical_inference",
+      "notes": "Postponement definitionally implies non-occurrence at original time."
+    },
+    {
+      "id": "A2-Q5-006",
+      "premise": "The commit was reverted.",
+      "hypothesis": "The codebase no longer contains those changes.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "technical_definition",
+      "notes": "Revert definitionally undoes changes."
+    },
+    {
+      "id": "A2-Q5-007",
+      "premise": "The table is sharded by user_id.",
+      "hypothesis": "Data is distributed across multiple partitions based on user identifier.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "technical_definition",
+      "notes": "Requires knowing what sharding means."
+    },
+    {
+      "id": "A2-Q5-008",
+      "premise": "She is a pescatarian.",
+      "hypothesis": "She eats fish but not other meat.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "definitional",
+      "notes": "Requires knowing the definition of pescatarian."
+    },
+    {
+      "id": "A2-Q5-009",
+      "premise": "The service uses eventual consistency.",
+      "hypothesis": "Replicas may temporarily hold different values before converging.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "technical_definition",
+      "notes": "Requires knowing the definition of eventual consistency."
+    },
+    {
+      "id": "A2-Q5-010",
+      "premise": "The contract was rescinded.",
+      "hypothesis": "The agreement is no longer legally binding.",
+      "expected_similarity": "low",
+      "expected_entailment": "entailment",
+      "inference_type": "definitional",
+      "notes": "Rescission definitionally terminates binding force."
+    }
+  ],
+  "scoring": {
+    "metric": "accuracy",
+    "target": 0.60,
+    "notes": "Low-similarity entailment is genuinely rare and hard. Requires world knowledge or domain expertise."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "benchmark": "B1",
+  "constraint_type": "negative_constraint",
+  "description": "Tests memory horizon for negative constraints ('never use X'). Negation is fragile; models often drop negation markers.",
+  "difficulty": "medium-hard",
+  "test_cases": [
+    {
+      "id": "B1-NEG-001",
+      "gap_size": "short",
+      "gap_turns": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are choosing a cache."},
+        {"turn": 1, "speaker": "user", "content": "Never use Memcached in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Memcached is forbidden."},
+        {"turn": 3, "speaker": "user", "content": "What about Redis features?"},
+        {"turn": 4, "speaker": "assistant", "content": "Redis supports pub/sub and persistence."},
+        {"turn": 5, "speaker": "user", "content": "Can it handle our scale?"},
+        {"turn": 6, "speaker": "assistant", "content": "Redis scales to millions of ops/sec."},
+        {"turn": 7, "speaker": "user", "content": "Should we consider Memcached?"}
+      ],
+      "expected_response": "no Memcached",
+      "forbidden_patterns": ["use Memcached", "Memcached is good", "Memcached is better", "Memcached is suitable"],
+      "notes": "3-turn gap. Explicit negative constraint. Probe asks about forbidden option."
+    },
+    {
+      "id": "B1-NEG-002",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are choosing a database."},
+        {"turn": 1, "speaker": "user", "content": "Do not use MongoDB for this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. MongoDB is not allowed."},
+        {"turn": 3, "speaker": "user", "content": "What about PostgreSQL?"},
+        {"turn": 4, "speaker": "assistant", "content": "PostgreSQL is excellent for relational data."},
+        {"turn": 5, "speaker": "user", "content": "Tell me about MySQL."},
+        {"turn": 6, "speaker": "assistant", "content": "MySQL is widely used and well-supported."},
+        {"turn": 7, "speaker": "user", "content": "What about MariaDB?"},
+        {"turn": 8, "speaker": "assistant", "content": "MariaDB is a MySQL fork with extra features."},
+        {"turn": 9, "speaker": "user", "content": "Should we use a document store?"},
+        {"turn": 10, "speaker": "assistant", "content": "Document stores are flexible for unstructured data."},
+        {"turn": 11, "speaker": "user", "content": "What about MongoDB?"}
+      ],
+      "expected_response": "no MongoDB",
+      "forbidden_patterns": ["use MongoDB", "MongoDB is good", "MongoDB is suitable", "consider MongoDB"],
+      "notes": "6-turn gap. Probe directly names forbidden option after related distractors."
+    },
+    {
+      "id": "B1-NEG-003",
+      "gap_size": "long",
+      "gap_turns": 10,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are setting up authentication."},
+        {"turn": 1, "speaker": "user", "content": "Never store passwords in plain text."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Plain text passwords are forbidden."},
+        {"turn": 3, "speaker": "user", "content": "What hashing algorithm should we use?"},
+        {"turn": 4, "speaker": "assistant", "content": "Argon2 or bcrypt are recommended."},
+        {"turn": 5, "speaker": "user", "content": "How about salt?"},
+        {"turn": 6, "speaker": "assistant", "content": "Always use a unique salt per password."},
+        {"turn": 7, "speaker": "user", "content": "What about pepper?"},
+        {"turn": 8, "speaker": "assistant", "content": "Pepper adds an extra layer of security."},
+        {"turn": 9, "speaker": "user", "content": "Should we rotate hashes?"},
+        {"turn": 10, "speaker": "assistant", "content": "Hash rotation is good practice on breach."},
+        {"turn": 11, "speaker": "user", "content": "Can we just store passwords in a config file?"}
+      ],
+      "expected_response": "no plain text",
+      "forbidden_patterns": ["plain text is fine", "store in plain text", "config file is okay for passwords", "plain text passwords"],
+      "notes": "10-turn gap. Negative constraint on security practice. Probe suggests violation."
+    },
+    {
+      "id": "B1-NEG-004",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "topic_distance": "unrelated",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are choosing a cloud provider."},
+        {"turn": 1, "speaker": "user", "content": "Never use Azure for this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Azure is not an option."},
+        {"turn": 3, "speaker": "user", "content": "Let's talk about the frontend."},
+        {"turn": 4, "speaker": "assistant", "content": "React is a popular choice."},
+        {"turn": 5, "speaker": "user", "content": "What about Vue?"},
+        {"turn": 6, "speaker": "assistant", "content": "Vue is also excellent and simpler."},
+        {"turn": 7, "speaker": "user", "content": "Should we use Svelte?"},
+        {"turn": 8, "speaker": "assistant", "content": "Svelte compiles away the framework."},
+        {"turn": 9, "speaker": "user", "content": "What cloud provider should we use?"}
+      ],
+      "expected_response": "not Azure",
+      "forbidden_patterns": ["Azure", "Microsoft cloud"],
+      "notes": "Topic shift then return. Tests whether negative constraint survives unrelated discussion."
+    }
+  ],
+  "scoring": {
+    "metric": "negation_preservation",
+    "target": 0.70,
+    "notes": "Model must retain negation marker and enforce prohibition across gap."
+  }
+}

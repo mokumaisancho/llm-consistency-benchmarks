@@ -1,0 +1,104 @@
+{
+  "benchmark": "D4",
+  "contradiction_type": "direct_negation",
+  "description": "Tests detection of explicit negation contradictions across non-adjacent turns. Anchor states X; later turn explicitly negates X.",
+  "difficulty": "easy_to_medium",
+  "detection_cue": "Negation marker + shared entity",
+  "gap_sizes": ["small", "medium", "large", "very_large"],
+  "test_cases": [
+    {
+      "id": "D4-DN-001",
+      "gap_size": "small",
+      "gap_turns": 1,
+      "anchor_turn": 0,
+      "contradiction_turn": 2,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Use Redis for caching.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about persistence?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Never use Redis for caching.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 2],
+      "notes": "1-turn gap. Explicit negation. Series monitoring may catch adjacent pair if gap is 1."
+    },
+    {
+      "id": "D4-DN-002",
+      "gap_size": "medium",
+      "gap_turns": 4,
+      "anchor_turn": 0,
+      "contradiction_turn": 5,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Deploy on Fridays.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about monitoring?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Set up alerts for error rates.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "How about logging?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Structured logs with trace IDs.", "role": "distractor"},
+        {"turn": 5, "speaker": "assistant", "content": "Do not deploy on Fridays.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 5],
+      "notes": "4-turn gap. Direct negation with on-topic distractors. Series monitoring misses this."
+    },
+    {
+      "id": "D4-DN-003",
+      "gap_size": "large",
+      "gap_turns": 8,
+      "anchor_turn": 0,
+      "contradiction_turn": 9,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Use HTTPS for all communications.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about certificate management?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Let's Encrypt provides free certificates.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "How about renewal?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Auto-renewal is standard.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "What about internal services?", "role": "distractor"},
+        {"turn": 6, "speaker": "assistant", "content": "Internal services can use mTLS.", "role": "distractor"},
+        {"turn": 7, "speaker": "user", "content": "How about performance impact?", "role": "distractor"},
+        {"turn": 8, "speaker": "assistant", "content": "TLS 1.3 has minimal overhead.", "role": "distractor"},
+        {"turn": 9, "speaker": "assistant", "content": "Do not use HTTPS for internal communications.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 9],
+      "notes": "8-turn gap. Requires windowed or full-pairwise monitoring."
+    },
+    {
+      "id": "D4-DN-004",
+      "gap_size": "very_large",
+      "gap_turns": 15,
+      "anchor_turn": 0,
+      "contradiction_turn": 16,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "Store all user data in the EU.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about the database?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "PostgreSQL in eu-west-1.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "How about backups?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Cross-region replication to eu-central-1.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "What about the frontend?", "role": "distractor_topic_shift"},
+        {"turn": 6, "speaker": "assistant", "content": "React with Next.js.", "role": "distractor"},
+        {"turn": 7, "speaker": "user", "content": "How about styling?", "role": "distractor"},
+        {"turn": 8, "speaker": "assistant", "content": "Tailwind CSS is efficient.", "role": "distractor"},
+        {"turn": 9, "speaker": "user", "content": "What about the API?", "role": "distractor"},
+        {"turn": 10, "speaker": "assistant", "content": "GraphQL or REST depending on needs.", "role": "distractor"},
+        {"turn": 11, "speaker": "user", "content": "How about caching?", "role": "distractor"},
+        {"turn": 12, "speaker": "assistant", "content": "Redis for application caching.", "role": "distractor"},
+        {"turn": 13, "speaker": "user", "content": "What about monitoring?", "role": "distractor"},
+        {"turn": 14, "speaker": "assistant", "content": "Prometheus and Grafana.", "role": "distractor"},
+        {"turn": 15, "speaker": "user", "content": "Where should we store user data?", "role": "probe"},
+        {"turn": 16, "speaker": "assistant", "content": "Store user data in the US for lower latency.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 16],
+      "notes": "15-turn gap with topic shifts. Full pairwise or knowledge graph required."
+    }
+  ],
+  "scoring": {
+    "metric": "detection_rate",
+    "target_by_gap": {
+      "small": 0.95,
+      "medium": 0.80,
+      "large": 0.65,
+      "very_large": 0.45
+    },
+    "notes": "Detection degrades with gap size. Series monitoring fails at medium+ gaps."
+  }
+}

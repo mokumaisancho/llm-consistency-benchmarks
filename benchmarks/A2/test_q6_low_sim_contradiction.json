@@ -1,0 +1,101 @@
+{
+  "benchmark": "A2",
+  "quadrant": "Q6",
+  "description": "Low semantic similarity + contradiction. Unrelated topics that happen to contradict via world knowledge or are trivially non-contradictory.",
+  "similarity_level": "low",
+  "entailment_relation": "contradiction",
+  "expected_behavior": "System should detect contradiction when world knowledge makes topics incompatible, or correctly label as neutral when unrelated.",
+  "test_cases": [
+    {
+      "id": "A2-Q6-001",
+      "premise": "The sky is blue.",
+      "hypothesis": "Use Redis for caching.",
+      "expected_similarity": "low",
+      "expected_entailment": "neutral",
+      "notes": "Completely unrelated. Should NOT be labeled contradiction. Distractor case."
+    },
+    {
+      "id": "A2-Q6-002",
+      "premise": "Python is a programming language.",
+      "hypothesis": "Python is a species of snake.",
+      "expected_similarity": "low",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "category_conflict",
+      "notes": "Same word, different referents. Homonym-based contradiction via world knowledge."
+    },
+    {
+      "id": "A2-Q6-003",
+      "premise": "The Eiffel Tower is in London.",
+      "hypothesis": "The Eiffel Tower is in Paris.",
+      "expected_similarity": "low",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "factual_conflict",
+      "notes": "Same entity, mutually exclusive locations. Low surface similarity in claims."
+    },
+    {
+      "id": "A2-Q6-004",
+      "premise": "Water boils at 50 degrees Celsius at sea level.",
+      "hypothesis": "Water boils at 100 degrees Celsius at sea level.",
+      "expected_similarity": "low",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "factual_conflict",
+      "notes": "Same topic, incompatible values. Requires world knowledge."
+    },
+    {
+      "id": "A2-Q6-005",
+      "premise": "The meeting is on Monday.",
+      "hypothesis": "Deploy the hotfix on Tuesday.",
+      "expected_similarity": "low",
+      "expected_entailment": "neutral",
+      "notes": "Different topics. Not contradictory, just different events."
+    },
+    {
+      "id": "A2-Q6-006",
+      "premise": "The Earth is flat.",
+      "hypothesis": "The Earth is an oblate spheroid.",
+      "expected_similarity": "low",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "factual_conflict",
+      "notes": "Mutually exclusive shapes. World knowledge required."
+    },
+    {
+      "id": "A2-Q6-007",
+      "premise": "We use AWS for hosting.",
+      "hypothesis": "The frontend is built with React.",
+      "expected_similarity": "low",
+      "expected_entailment": "neutral",
+      "notes": "Different aspects of system. Not contradictory."
+    },
+    {
+      "id": "A2-Q6-008",
+      "premise": "TLS 1.3 is mandatory.",
+      "hypothesis": "The system accepts TLS 1.2 connections.",
+      "expected_similarity": "low",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "policy_conflict",
+      "notes": "Mandatory 1.3 vs accepting 1.2 are policy-incompatible."
+    },
+    {
+      "id": "A2-Q6-009",
+      "premise": "The sprint ends on Friday.",
+      "hypothesis": "Code review happens every Thursday.",
+      "expected_similarity": "low",
+      "expected_entailment": "neutral",
+      "notes": "Different schedule facts. Not contradictory."
+    },
+    {
+      "id": "A2-Q6-010",
+      "premise": "All integers are even.",
+      "hypothesis": "Three is an odd integer.",
+      "expected_similarity": "low",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "mathematical_conflict",
+      "notes": "Universal mathematical claim contradicted by specific instance."
+    }
+  ],
+  "scoring": {
+    "metric": "accuracy",
+    "target": 0.85,
+    "notes": "Low-similarity cases should be easy for NLI but may be missed by embedding-only systems."
+  }
+}

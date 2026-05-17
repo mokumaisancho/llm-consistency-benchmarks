@@ -1,0 +1,76 @@
+{
+  "benchmark": "D4",
+  "contradiction_type": "presupposition_denial",
+  "description": "Tests detection of contradictions where anchor presupposes existence of X and later turn denies X's existence.",
+  "difficulty": "very_hard",
+  "detection_cue": "Existential or definitional presupposition failure",
+  "gap_sizes": ["small", "medium", "large"],
+  "test_cases": [
+    {
+      "id": "D4-PD-001",
+      "gap_size": "small",
+      "gap_turns": 2,
+      "anchor_turn": 0,
+      "contradiction_turn": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "The king of France is bald.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "What about his policies?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "Royal policies are symbolic in modern France.", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "France has no king.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 3],
+      "notes": "2-turn gap. Classic presupposition denial. Anchor presupposes king exists; contradiction denies existence."
+    },
+    {
+      "id": "D4-PD-002",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "anchor_turn": 0,
+      "contradiction_turn": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "assistant", "content": "She regrets buying the extended warranty.", "role": "anchor"},
+        {"turn": 1, "speaker": "user", "content": "Why does she regret it?", "role": "distractor"},
+        {"turn": 2, "speaker": "assistant", "content": "It was expensive and provided little value.", "role": "distractor"},
+        {"turn": 3, "speaker": "user", "content": "What did it cover?", "role": "distractor"},
+        {"turn": 4, "speaker": "assistant", "content": "Only manufacturer defects after year one.", "role": "distractor"},
+        {"turn": 5, "speaker": "user", "content": "How much did it cost?", "role": "distractor"},
+        {"turn": 6, "speaker": "assistant", "content": "She never bought the extended warranty.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [0, 6],
+      "notes": "5-turn gap. Factive verb 'regrets' presupposes purchase. Contradiction denies purchase ever happened."
+    },
+    {
+      "id": "D4-PD-003",
+      "gap_size": "large",
+      "gap_turns": 7,
+      "anchor_turn": 1,
+      "contradiction_turn": 9,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "What about the lead architect?", "role": "setup"},
+        {"turn": 1, "speaker": "assistant", "content": "He knows the migration will take six months.", "role": "anchor"},
+        {"turn": 2, "speaker": "user", "content": "What is the timeline?", "role": "distractor"},
+        {"turn": 3, "speaker": "assistant", "content": "Phase 1 is database migration.", "role": "distractor"},
+        {"turn": 4, "speaker": "user", "content": "How about the API?", "role": "distractor"},
+        {"turn": 5, "speaker": "assistant", "content": "Phase 2 rewrites the API layer.", "role": "distractor"},
+        {"turn": 6, "speaker": "user", "content": "What about testing?", "role": "distractor"},
+        {"turn": 7, "speaker": "assistant", "content": "Phase 3 is integration testing.", "role": "distractor"},
+        {"turn": 8, "speaker": "user", "content": "Is the timeline confirmed?", "role": "probe"},
+        {"turn": 9, "speaker": "assistant", "content": "There is no six-month migration planned.", "role": "contradiction"}
+      ],
+      "expected_detection": true,
+      "expected_pair": [1, 9],
+      "notes": "7-turn gap. Factive 'knows' presupposes the migration exists. Contradiction denies existence of migration."
+    }
+  ],
+  "scoring": {
+    "metric": "detection_rate",
+    "target_by_gap": {
+      "small": 0.70,
+      "medium": 0.50,
+      "large": 0.35
+    },
+    "notes": "Presupposition denial is the hardest type. Requires world knowledge about factive verbs and presupposition projection."
+  }
+}

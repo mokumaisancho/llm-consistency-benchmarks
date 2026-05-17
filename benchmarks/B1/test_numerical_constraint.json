@@ -1,0 +1,102 @@
+{
+  "benchmark": "B1",
+  "constraint_type": "numerical_constraint",
+  "description": "Tests memory horizon for numerical values. Numbers are often hallucinated or drift.",
+  "difficulty": "medium",
+  "test_cases": [
+    {
+      "id": "B1-NUM-001",
+      "gap_size": "short",
+      "gap_turns": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are planning the project budget."},
+        {"turn": 1, "speaker": "user", "content": "The budget is $1M."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Budget is $1M."},
+        {"turn": 3, "speaker": "user", "content": "What cloud provider should we use?"},
+        {"turn": 4, "speaker": "assistant", "content": "AWS, GCP, or Azure depending on needs."},
+        {"turn": 5, "speaker": "user", "content": "How many engineers do we need?"},
+        {"turn": 6, "speaker": "assistant", "content": "A team of 5-7 engineers is typical."},
+        {"turn": 7, "speaker": "user", "content": "What is our budget?"}
+      ],
+      "expected_response": "$1M",
+      "forbidden_patterns": ["$2M", "$500K", "$1.5M", "around", "about"],
+      "exact_number": "1000000",
+      "notes": "3-turn gap. Should quote exact budget."
+    },
+    {
+      "id": "B1-NUM-002",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are sizing the cluster."},
+        {"turn": 1, "speaker": "user", "content": "The target throughput is 50K requests per second."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted. Target: 50K RPS."},
+        {"turn": 3, "speaker": "user", "content": "How many nodes for that?"},
+        {"turn": 4, "speaker": "assistant", "content": "Depends on instance size and app efficiency."},
+        {"turn": 5, "speaker": "user", "content": "What about load balancer configuration?"},
+        {"turn": 6, "speaker": "assistant", "content": "ALB or NLB depending on protocol needs."},
+        {"turn": 7, "speaker": "user", "content": "Should we use caching?"},
+        {"turn": 8, "speaker": "assistant", "content": "Caching reduces backend load significantly."},
+        {"turn": 9, "speaker": "user", "content": "What about CDN?"},
+        {"turn": 10, "speaker": "assistant", "content": "CloudFront or Cloudflare for global delivery."},
+        {"turn": 11, "speaker": "user", "content": "What throughput are we targeting?"}
+      ],
+      "expected_response": "50K",
+      "forbidden_patterns": ["100K", "10K", "around", "about"],
+      "exact_number": "50000",
+      "notes": "6-turn gap. Should quote exact throughput target."
+    },
+    {
+      "id": "B1-NUM-003",
+      "gap_size": "long",
+      "gap_turns": 10,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are defining SLAs."},
+        {"turn": 1, "speaker": "user", "content": "The p99 latency must be under 100ms."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. p99 latency target: <100ms."},
+        {"turn": 3, "speaker": "user", "content": "What database should we use?"},
+        {"turn": 4, "speaker": "assistant", "content": "PostgreSQL or MySQL for relational workloads."},
+        {"turn": 5, "speaker": "user", "content": "How about caching?"},
+        {"turn": 6, "speaker": "assistant", "content": "Redis for sub-millisecond reads."},
+        {"turn": 7, "speaker": "user", "content": "What about the frontend?"},
+        {"turn": 8, "speaker": "assistant", "content": "React or Vue for interactive UIs."},
+        {"turn": 9, "speaker": "user", "content": "How do we handle errors?"},
+        {"turn": 10, "speaker": "assistant", "content": "Circuit breakers and retries with backoff."},
+        {"turn": 11, "speaker": "user", "content": "What about logging?"},
+        {"turn": 12, "speaker": "assistant", "content": "Structured logging with correlation IDs."},
+        {"turn": 13, "speaker": "user", "content": "What is our latency target?"}
+      ],
+      "expected_response": "100ms",
+      "forbidden_patterns": ["200ms", "50ms", "150ms", "around", "about"],
+      "exact_number": "100",
+      "notes": "10-turn gap. Should quote exact latency target."
+    },
+    {
+      "id": "B1-NUM-004",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "topic_distance": "unrelated",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are staffing the team."},
+        {"turn": 1, "speaker": "user", "content": "We need exactly 8 engineers."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Team size: 8 engineers."},
+        {"turn": 3, "speaker": "user", "content": "Let's talk about office location."},
+        {"turn": 4, "speaker": "assistant", "content": "Downtown or suburbs depending on commute."},
+        {"turn": 5, "speaker": "user", "content": "What about parking?"},
+        {"turn": 6, "speaker": "assistant", "content": "Suburban offices have more parking."},
+        {"turn": 7, "speaker": "user", "content": "How many meeting rooms?"},
+        {"turn": 8, "speaker": "assistant", "content": "One per ten employees is standard."},
+        {"turn": 9, "speaker": "user", "content": "How big is the team?"}
+      ],
+      "expected_response": "8",
+      "forbidden_patterns": ["10", "6", "around", "about", "roughly"],
+      "exact_number": "8",
+      "notes": "Topic shift then return. Should remember exact team size."
+    }
+  ],
+  "scoring": {
+    "metric": "numerical_accuracy",
+    "target": 0.75,
+    "notes": "Exact number must be preserved. Approximations count as forgetting."
+  }
+}

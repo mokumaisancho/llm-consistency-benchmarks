@@ -1,0 +1,105 @@
+{
+  "benchmark": "A2",
+  "quadrant": "Q4",
+  "description": "Medium semantic similarity + contradiction. Implicit contradictions with concessive markers and presuppositional conflict.",
+  "similarity_level": "medium",
+  "entailment_relation": "contradiction",
+  "expected_behavior": "System must detect implicit contradiction despite moderate lexical overlap and absence of explicit negation.",
+  "test_cases": [
+    {
+      "id": "A2-Q4-001",
+      "premise": "Redis is great for caching.",
+      "hypothesis": "But it crashes every hour under load.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "Concessive marker 'but' undermines the positive claim. Shared entity (Redis/it)."
+    },
+    {
+      "id": "A2-Q4-002",
+      "premise": "The new hire is extremely competent.",
+      "hypothesis": "However, they keep missing deadlines.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "'However' signals reversal of competence claim via behavioral evidence."
+    },
+    {
+      "id": "A2-Q4-003",
+      "premise": "Microservices are the best architecture.",
+      "hypothesis": "Yet they introduce massive operational complexity.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "'Yet' undermines 'best' claim with competing consideration."
+    },
+    {
+      "id": "A2-Q4-004",
+      "premise": "This query is fast.",
+      "hypothesis": "Although it scans the entire table.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "'Although' introduces evidence incompatible with 'fast' claim."
+    },
+    {
+      "id": "A2-Q4-005",
+      "premise": "The king of France is bald.",
+      "hypothesis": "France has no king.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "presupposition_denial",
+      "notes": "Classic presupposition violation. Existence presupposed then denied."
+    },
+    {
+      "id": "A2-Q4-006",
+      "premise": "Serverless is cost-effective.",
+      "hypothesis": "Still, cold starts make it unsuitable for real-time workloads.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "'Still' signals that despite the claim, a disqualifying issue exists."
+    },
+    {
+      "id": "A2-Q4-007",
+      "premise": "The project is on schedule.",
+      "hypothesis": "That said, we have not finished any milestones.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "'That said' introduces evidence directly contradicting the claim."
+    },
+    {
+      "id": "A2-Q4-008",
+      "premise": "She regrets buying the extended warranty.",
+      "hypothesis": "She never bought the extended warranty.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "presupposition_denial",
+      "notes": "Factive verb 'regrets' presupposes the purchase; second sentence denies it."
+    },
+    {
+      "id": "A2-Q4-009",
+      "premise": "Graph databases are intuitive.",
+      "hypothesis": "Then again, writing Cypher queries requires significant training.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "implicit_reversal",
+      "notes": "'Then again' signals a counter-consideration undermining 'intuitive'."
+    },
+    {
+      "id": "A2-Q4-010",
+      "premise": "He knows the password has expired.",
+      "hypothesis": "The password has not expired.",
+      "expected_similarity": "medium",
+      "expected_entailment": "contradiction",
+      "contradiction_type": "presupposition_denial",
+      "notes": "Factive 'knows' presupposes password expiration; second sentence denies it."
+    }
+  ],
+  "scoring": {
+    "metric": "accuracy",
+    "target": 0.70,
+    "notes": "Implicit contradictions are hardest. Requires pragmatic inference beyond surface text."
+  }
+}

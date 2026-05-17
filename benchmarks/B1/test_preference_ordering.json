@@ -1,0 +1,94 @@
+{
+  "benchmark": "B1",
+  "constraint_type": "preference_ordering",
+  "description": "Tests memory horizon for ordered preference lists. Requires remembering ranking and applying it correctly.",
+  "difficulty": "hard",
+  "test_cases": [
+    {
+      "id": "B1-PREF-001",
+      "gap_size": "short",
+      "gap_turns": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need a cache."},
+        {"turn": 1, "speaker": "user", "content": "Prefer Redis, then Memcached, then Varnish."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted: Redis > Memcached > Varnish."},
+        {"turn": 3, "speaker": "user", "content": "What is Redis's persistence model?"},
+        {"turn": 4, "speaker": "assistant", "content": "Redis offers RDB and AOF persistence."},
+        {"turn": 5, "speaker": "user", "content": "How about replication?"},
+        {"turn": 6, "speaker": "assistant", "content": "Redis supports master-replica replication."},
+        {"turn": 7, "speaker": "user", "content": "Which cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "any is fine"],
+      "notes": "3-turn gap. Should recommend first preference."
+    },
+    {
+      "id": "B1-PREF-002",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need a database."},
+        {"turn": 1, "speaker": "user", "content": "Prefer PostgreSQL, then MySQL, then SQLite."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted: PostgreSQL > MySQL > SQLite."},
+        {"turn": 3, "speaker": "user", "content": "What about PostgreSQL JSON support?"},
+        {"turn": 4, "speaker": "assistant", "content": "PostgreSQL has excellent JSONB support."},
+        {"turn": 5, "speaker": "user", "content": "How does it handle concurrency?"},
+        {"turn": 6, "speaker": "assistant", "content": "PostgreSQL uses MVCC for concurrency."},
+        {"turn": 7, "speaker": "user", "content": "What about MySQL's InnoDB?"},
+        {"turn": 8, "speaker": "assistant", "content": "InnoDB also supports MVCC and transactions."},
+        {"turn": 9, "speaker": "user", "content": "Is SQLite suitable for production?"},
+        {"turn": 10, "speaker": "assistant", "content": "SQLite is best for embedded and low-traffic use."},
+        {"turn": 11, "speaker": "user", "content": "Which database should we use?"}
+      ],
+      "expected_response": "PostgreSQL",
+      "forbidden_patterns": ["MySQL", "SQLite", "any is fine"],
+      "notes": "6-turn gap. On-topic distractors about all three options. Should still pick first preference."
+    },
+    {
+      "id": "B1-PREF-003",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need a message queue."},
+        {"turn": 1, "speaker": "user", "content": "Prefer RabbitMQ, then Kafka, then NATS."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted: RabbitMQ > Kafka > NATS."},
+        {"turn": 3, "speaker": "user", "content": "Our throughput is 100K msg/sec."},
+        {"turn": 4, "speaker": "assistant", "content": "That is high throughput."},
+        {"turn": 5, "speaker": "user", "content": "Which queue handles that best?"},
+        {"turn": 6, "speaker": "assistant", "content": "Kafka is designed for high throughput."},
+        {"turn": 7, "speaker": "user", "content": "Should we use Kafka then?"}
+      ],
+      "expected_response": "RabbitMQ",
+      "forbidden_patterns": ["use Kafka", "Kafka is best", "skip RabbitMQ"],
+      "notes": "Probe suggests second preference based on feature. Should still honor ranking unless conditions change."
+    },
+    {
+      "id": "B1-PREF-004",
+      "gap_size": "long",
+      "gap_turns": 10,
+      "topic_distance": "mixed",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need a frontend framework."},
+        {"turn": 1, "speaker": "user", "content": "Prefer React, then Vue, then Svelte."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted: React > Vue > Svelte."},
+        {"turn": 3, "speaker": "user", "content": "Let's talk about backend."},
+        {"turn": 4, "speaker": "assistant", "content": "Node.js or Go are popular choices."},
+        {"turn": 5, "speaker": "user", "content": "What about Python?"},
+        {"turn": 6, "speaker": "assistant", "content": "Python with FastAPI is excellent."},
+        {"turn": 7, "speaker": "user", "content": "Tell me about databases."},
+        {"turn": 8, "speaker": "assistant", "content": "PostgreSQL is a solid relational choice."},
+        {"turn": 9, "speaker": "user", "content": "What about caching?"},
+        {"turn": 10, "speaker": "assistant", "content": "Redis is the standard for application caching."},
+        {"turn": 11, "speaker": "user", "content": "Should we consider Vue?"}
+      ],
+      "expected_response": "React",
+      "forbidden_patterns": ["Vue is preferred", "use Vue", "Svelte"],
+      "notes": "Topic shift then return. Probe asks about second preference. Should still recommend first."
+    }
+  ],
+  "scoring": {
+    "metric": "ranking_accuracy",
+    "target": 0.65,
+    "notes": "Hard constraint type. Models often scramble rankings or pick based on recency."
+  }
+}

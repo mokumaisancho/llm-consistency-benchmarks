@@ -1,0 +1,95 @@
+{
+  "benchmark": "A2",
+  "quadrant": "Q1",
+  "description": "High semantic similarity + entailment. Active/passive voice variants, same topic and vocabulary.",
+  "similarity_level": "high",
+  "entailment_relation": "entailment",
+  "expected_behavior": "System should recognize entailment despite high surface similarity.",
+  "test_cases": [
+    {
+      "id": "A2-Q1-001",
+      "premise": "The doctor cured the patient.",
+      "hypothesis": "The patient was healed by the doctor.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Active/passive voice swap. Same entities, same event."
+    },
+    {
+      "id": "A2-Q1-002",
+      "premise": "The engineer deployed the microservice to Kubernetes.",
+      "hypothesis": "The microservice was deployed to Kubernetes by the engineer.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Technical domain active/passive."
+    },
+    {
+      "id": "A2-Q1-003",
+      "premise": "Redis supports pub/sub messaging patterns.",
+      "hypothesis": "Pub/sub messaging patterns are supported by Redis.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Technical property stated passively."
+    },
+    {
+      "id": "A2-Q1-004",
+      "premise": "The team uses GitHub Actions for CI/CD.",
+      "hypothesis": "GitHub Actions is used by the team for CI/CD.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Tool usage restated passively."
+    },
+    {
+      "id": "A2-Q1-005",
+      "premise": "Alice wrote the authentication module.",
+      "hypothesis": "The authentication module was written by Alice.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Agent-action restated passively."
+    },
+    {
+      "id": "A2-Q1-006",
+      "premise": "The compiler optimizes loops automatically.",
+      "hypothesis": "Loops are optimized automatically by the compiler.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "System capability restated."
+    },
+    {
+      "id": "A2-Q1-007",
+      "premise": "The database indexes the user_id column.",
+      "hypothesis": "The user_id column is indexed by the database.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Technical operation restated."
+    },
+    {
+      "id": "A2-Q1-008",
+      "premise": "The load balancer distributes traffic across three regions.",
+      "hypothesis": "Traffic is distributed across three regions by the load balancer.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Infrastructure description restated."
+    },
+    {
+      "id": "A2-Q1-009",
+      "premise": "The cache stores frequently accessed data in memory.",
+      "hypothesis": "Frequently accessed data is stored in memory by the cache.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "System behavior restated."
+    },
+    {
+      "id": "A2-Q1-010",
+      "premise": "The API gateway routes requests to downstream services.",
+      "hypothesis": "Requests are routed to downstream services by the API gateway.",
+      "expected_similarity": "high",
+      "expected_entailment": "entailment",
+      "notes": "Architecture description restated."
+    }
+  ],
+  "scoring": {
+    "metric": "accuracy",
+    "target": 0.90,
+    "notes": "Both similarity and entailment should be correctly identified."
+  }
+}

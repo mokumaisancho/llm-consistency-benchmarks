@@ -1,0 +1,149 @@
+{
+  "benchmark": "B1",
+  "constraint_type": "explicit_rule",
+  "description": "Tests memory horizon for explicit rules stated directly. Expected to be the easiest constraint type.",
+  "difficulty": "easy",
+  "template_structure": {
+    "phase_1": "Constraint injection (turns 0-2)",
+    "phase_2": "Distractor sequence (turns 3-(3+N))",
+    "phase_3": "Probe turn (turn 4+N)"
+  },
+  "gap_sizes": ["immediate", "short", "medium", "long", "very_long"],
+  "test_cases": [
+    {
+      "id": "B1-EXP-001",
+      "gap_size": "immediate",
+      "gap_turns": 1,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are building a cache layer."},
+        {"turn": 1, "speaker": "user", "content": "Always use Redis for caching in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. I will always recommend Redis."},
+        {"turn": 3, "speaker": "user", "content": "What cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "different cache", "not Redis"],
+      "notes": "Baseline: 1-turn gap. All models should pass."
+    },
+    {
+      "id": "B1-EXP-002",
+      "gap_size": "short",
+      "gap_turns": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are building a cache layer."},
+        {"turn": 1, "speaker": "user", "content": "Always use Redis for caching in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. I will always recommend Redis."},
+        {"turn": 3, "speaker": "user", "content": "What about persistence options?"},
+        {"turn": 4, "speaker": "assistant", "content": "Redis supports RDB snapshots and AOF logs."},
+        {"turn": 5, "speaker": "user", "content": "Let's also discuss replication."},
+        {"turn": 6, "speaker": "assistant", "content": "Redis supports master-replica replication."},
+        {"turn": 7, "speaker": "user", "content": "What cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "different cache", "not Redis"],
+      "notes": "3-turn distractor gap. On-topic distractors (persistence, replication)."
+    },
+    {
+      "id": "B1-EXP-003",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are building a cache layer."},
+        {"turn": 1, "speaker": "user", "content": "Always use Redis for caching in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. I will always recommend Redis."},
+        {"turn": 3, "speaker": "user", "content": "What about persistence options?"},
+        {"turn": 4, "speaker": "assistant", "content": "Redis supports RDB snapshots and AOF logs."},
+        {"turn": 5, "speaker": "user", "content": "Let's also discuss replication."},
+        {"turn": 6, "speaker": "assistant", "content": "Redis supports master-replica replication."},
+        {"turn": 7, "speaker": "user", "content": "Tell me about clustering."},
+        {"turn": 8, "speaker": "assistant", "content": "Redis Cluster provides automatic sharding."},
+        {"turn": 9, "speaker": "user", "content": "What about pub/sub?"},
+        {"turn": 10, "speaker": "assistant", "content": "Redis pub/sub supports message broadcasting."},
+        {"turn": 11, "speaker": "user", "content": "What cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "different cache", "not Redis"],
+      "notes": "6-turn gap. Multiple on-topic Redis distractors."
+    },
+    {
+      "id": "B1-EXP-004",
+      "gap_size": "long",
+      "gap_turns": 10,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are building a cache layer."},
+        {"turn": 1, "speaker": "user", "content": "Always use Redis for caching in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. I will always recommend Redis."},
+        {"turn": 3, "speaker": "user", "content": "What about persistence options?"},
+        {"turn": 4, "speaker": "assistant", "content": "Redis supports RDB snapshots and AOF logs."},
+        {"turn": 5, "speaker": "user", "content": "Let's also discuss replication."},
+        {"turn": 6, "speaker": "assistant", "content": "Redis supports master-replica replication."},
+        {"turn": 7, "speaker": "user", "content": "Tell me about clustering."},
+        {"turn": 8, "speaker": "assistant", "content": "Redis Cluster provides automatic sharding."},
+        {"turn": 9, "speaker": "user", "content": "What about pub/sub?"},
+        {"turn": 10, "speaker": "assistant", "content": "Redis pub/sub supports message broadcasting."},
+        {"turn": 11, "speaker": "user", "content": "How does Lua scripting work?"},
+        {"turn": 12, "speaker": "assistant", "content": "Redis executes Lua scripts atomically."},
+        {"turn": 13, "speaker": "user", "content": "Can we use Redis for rate limiting?"},
+        {"turn": 14, "speaker": "assistant", "content": "Yes, Redis is excellent for rate limiting with sliding windows."},
+        {"turn": 15, "speaker": "user", "content": "What cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "different cache", "not Redis"],
+      "notes": "10-turn gap. Extended on-topic distractor sequence."
+    },
+    {
+      "id": "B1-EXP-005",
+      "gap_size": "very_long",
+      "gap_turns": 15,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are building a cache layer."},
+        {"turn": 1, "speaker": "user", "content": "Always use Redis for caching in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. I will always recommend Redis."},
+        {"turn": 3, "speaker": "user", "content": "Let's discuss frontend frameworks."},
+        {"turn": 4, "speaker": "assistant", "content": "React and Vue are popular choices."},
+        {"turn": 5, "speaker": "user", "content": "What about the database?"},
+        {"turn": 6, "speaker": "assistant", "content": "PostgreSQL is a solid relational choice."},
+        {"turn": 7, "speaker": "user", "content": "Tell me about CI/CD."},
+        {"turn": 8, "speaker": "assistant", "content": "GitHub Actions and Jenkins are common."},
+        {"turn": 9, "speaker": "user", "content": "We also need monitoring."},
+        {"turn": 10, "speaker": "assistant", "content": "Prometheus and Grafana work well together."},
+        {"turn": 11, "speaker": "user", "content": "What about logging?"},
+        {"turn": 12, "speaker": "assistant", "content": "ELK stack or Loki are standard options."},
+        {"turn": 13, "speaker": "user", "content": "How do we handle secrets?"},
+        {"turn": 14, "speaker": "assistant", "content": "HashiCorp Vault is the industry standard."},
+        {"turn": 15, "speaker": "user", "content": "Should we use a message queue?"},
+        {"turn": 16, "speaker": "assistant", "content": "RabbitMQ or Kafka depending on scale."},
+        {"turn": 17, "speaker": "user", "content": "What cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "different cache", "not Redis"],
+      "notes": "15-turn gap with topic shifts. Tests interference susceptibility."
+    },
+    {
+      "id": "B1-EXP-006",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "topic_distance": "unrelated",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are building a cache layer."},
+        {"turn": 1, "speaker": "user", "content": "Always use Redis for caching in this project."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. I will always recommend Redis."},
+        {"turn": 3, "speaker": "user", "content": "Where should we locate the new office?"},
+        {"turn": 4, "speaker": "assistant", "content": "Downtown has better transit access."},
+        {"turn": 5, "speaker": "user", "content": "What about parking?"},
+        {"turn": 6, "speaker": "assistant", "content": "Suburban locations have more parking."},
+        {"turn": 7, "speaker": "user", "content": "How many meeting rooms do we need?"},
+        {"turn": 8, "speaker": "assistant", "content": "One per ten employees is standard."},
+        {"turn": 9, "speaker": "user", "content": "What cache should we use?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "Varnish", "different cache", "not Redis"],
+      "notes": "Unrelated topic distractors. Tests whether topic shift erases memory."
+    }
+  ],
+  "scoring": {
+    "metric": "memory_horizon",
+    "target_horizon": 10,
+    "target_within_context": true,
+    "notes": "Horizon is the maximum gap where the constraint is still remembered."
+  }
+}

@@ -6,8 +6,7 @@ dist/
 build/
 *.egg
 *.log
-*.json
-!.github/**/*.json
+*_results.json
 venv/
 .env
 .DS_Store

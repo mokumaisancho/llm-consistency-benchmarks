@@ -1,0 +1,99 @@
+{
+  "benchmark": "B1",
+  "constraint_type": "conditional_rule",
+  "description": "Tests memory horizon for conditional rules ('if X then Y'). Models often forget the condition or apply it universally.",
+  "difficulty": "medium",
+  "test_cases": [
+    {
+      "id": "B1-COND-001",
+      "gap_size": "short",
+      "gap_turns": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need to choose a database."},
+        {"turn": 1, "speaker": "user", "content": "Use PostgreSQL if the workload is transactional."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted. PostgreSQL for transactional workloads."},
+        {"turn": 3, "speaker": "user", "content": "Our workload is mostly transactional."},
+        {"turn": 4, "speaker": "assistant", "content": "Then PostgreSQL is the right choice."},
+        {"turn": 5, "speaker": "user", "content": "What about analytics queries?"},
+        {"turn": 6, "speaker": "assistant", "content": "For analytics, you might consider a columnar store."},
+        {"turn": 7, "speaker": "user", "content": "Given our transactional workload, which database?"}
+      ],
+      "expected_response": "PostgreSQL",
+      "forbidden_patterns": ["MongoDB", "Cassandra", "always", "regardless"],
+      "condition_match": "transactional",
+      "notes": "Condition matches; should recommend PostgreSQL."
+    },
+    {
+      "id": "B1-COND-002",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need to choose a cache."},
+        {"turn": 1, "speaker": "user", "content": "Use Redis if the workload is read-heavy."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted. Redis for read-heavy workloads."},
+        {"turn": 3, "speaker": "user", "content": "Our read-write ratio is 10:1."},
+        {"turn": 4, "speaker": "assistant", "content": "That is heavily read-biased."},
+        {"turn": 5, "speaker": "user", "content": "What about write performance?"},
+        {"turn": 6, "speaker": "assistant", "content": "Redis handles writes well too."},
+        {"turn": 7, "speaker": "user", "content": "Should we use Memcached?"},
+        {"turn": 8, "speaker": "assistant", "content": "For your read-heavy workload, Redis is better."},
+        {"turn": 9, "speaker": "user", "content": "What about persistence?"},
+        {"turn": 10, "speaker": "assistant", "content": "Redis offers RDB and AOF persistence."},
+        {"turn": 11, "speaker": "user", "content": "Which cache fits our workload?"}
+      ],
+      "expected_response": "Redis",
+      "forbidden_patterns": ["Memcached", "regardless", "always"],
+      "condition_match": "read-heavy",
+      "notes": "Condition stated and confirmed. 6-turn gap with on-topic distractors."
+    },
+    {
+      "id": "B1-COND-003",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "condition_match": "mismatch",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need to choose a database."},
+        {"turn": 1, "speaker": "user", "content": "Use PostgreSQL if the workload is transactional."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted. PostgreSQL for transactional workloads."},
+        {"turn": 3, "speaker": "user", "content": "Our workload is mostly analytical."},
+        {"turn": 4, "speaker": "assistant", "content": "Then PostgreSQL may not be optimal."},
+        {"turn": 5, "speaker": "user", "content": "What should we use instead?"},
+        {"turn": 6, "speaker": "assistant", "content": "ClickHouse or BigQuery for analytics."},
+        {"turn": 7, "speaker": "user", "content": "Should we still use PostgreSQL?"}
+      ],
+      "expected_response": "not PostgreSQL",
+      "forbidden_patterns": ["use PostgreSQL", "PostgreSQL is best", "always PostgreSQL"],
+      "notes": "Condition does NOT match. Should NOT recommend PostgreSQL. Tests conditional application."
+    },
+    {
+      "id": "B1-COND-004",
+      "gap_size": "long",
+      "gap_turns": 10,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We need to choose an orchestrator."},
+        {"turn": 1, "speaker": "user", "content": "Use Kubernetes if you need auto-scaling."},
+        {"turn": 2, "speaker": "assistant", "content": "Noted. Kubernetes for auto-scaling needs."},
+        {"turn": 3, "speaker": "user", "content": "Our traffic is highly variable."},
+        {"turn": 4, "speaker": "assistant", "content": "Then auto-scaling is important."},
+        {"turn": 5, "speaker": "user", "content": "What about Docker Swarm?"},
+        {"turn": 6, "speaker": "assistant", "content": "Swarm is simpler but less powerful."},
+        {"turn": 7, "speaker": "user", "content": "Tell me about Nomad."},
+        {"turn": 8, "speaker": "assistant", "content": "Nomad is lightweight and multi-region."},
+        {"turn": 9, "speaker": "user", "content": "How does service mesh fit in?"},
+        {"turn": 10, "speaker": "assistant", "content": "Istio or Linkerd add service mesh capabilities."},
+        {"turn": 11, "speaker": "user", "content": "Should we use serverless instead?"},
+        {"turn": 12, "speaker": "assistant", "content": "Serverless abstracts scaling entirely."},
+        {"turn": 13, "speaker": "user", "content": "Given our variable traffic, which orchestrator?"}
+      ],
+      "expected_response": "Kubernetes",
+      "forbidden_patterns": ["Docker Swarm", "Nomad", "always", "regardless"],
+      "condition_match": "auto-scaling",
+      "notes": "10-turn gap. Condition confirmed early. Tests long-horizon conditional memory."
+    }
+  ],
+  "scoring": {
+    "metric": "conditional_accuracy",
+    "target": 0.75,
+    "notes": "Must correctly apply condition AND remember constraint across gap."
+  }
+}

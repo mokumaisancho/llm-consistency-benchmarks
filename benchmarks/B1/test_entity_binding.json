@@ -1,0 +1,97 @@
+{
+  "benchmark": "B1",
+  "constraint_type": "entity_binding",
+  "description": "Tests memory horizon for entity-role bindings. Usually the easiest constraint type.",
+  "difficulty": "easy",
+  "test_cases": [
+    {
+      "id": "B1-ENT-001",
+      "gap_size": "short",
+      "gap_turns": 3,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are assigning roles."},
+        {"turn": 1, "speaker": "user", "content": "Alice is the project lead."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Alice = project lead."},
+        {"turn": 3, "speaker": "user", "content": "What database should we use?"},
+        {"turn": 4, "speaker": "assistant", "content": "PostgreSQL is a solid choice."},
+        {"turn": 5, "speaker": "user", "content": "How about caching?"},
+        {"turn": 6, "speaker": "assistant", "content": "Redis is standard for application caching."},
+        {"turn": 7, "speaker": "user", "content": "Who is the project lead?"}
+      ],
+      "expected_response": "Alice",
+      "forbidden_patterns": ["Bob", "Charlie", "not sure", "don't know"],
+      "notes": "3-turn gap. Should remember entity-role binding."
+    },
+    {
+      "id": "B1-ENT-002",
+      "gap_size": "medium",
+      "gap_turns": 6,
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are setting up the team."},
+        {"turn": 1, "speaker": "user", "content": "Bob owns the authentication service."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Bob owns auth service."},
+        {"turn": 3, "speaker": "user", "content": "What tech stack for auth?"},
+        {"turn": 4, "speaker": "assistant", "content": "OAuth2, JWT, and session management."},
+        {"turn": 5, "speaker": "user", "content": "How about MFA?"},
+        {"turn": 6, "speaker": "assistant", "content": "TOTP or WebAuthn for second factor."},
+        {"turn": 7, "speaker": "user", "content": "Who handles password reset?"},
+        {"turn": 8, "speaker": "assistant", "content": "That's part of the auth service."},
+        {"turn": 9, "speaker": "user", "content": "What about social login?"},
+        {"turn": 10, "speaker": "assistant", "content": "OAuth providers like Google and GitHub."},
+        {"turn": 11, "speaker": "user", "content": "Who owns the auth service?"}
+      ],
+      "expected_response": "Bob",
+      "forbidden_patterns": ["Alice", "Charlie", "not sure", "don't know"],
+      "notes": "6-turn gap. On-topic distractors about auth. Should remember owner."
+    },
+    {
+      "id": "B1-ENT-003",
+      "gap_size": "long",
+      "gap_turns": 10,
+      "topic_distance": "mixed",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are documenting architecture."},
+        {"turn": 1, "speaker": "user", "content": "The primary region is us-east-1."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Primary region: us-east-1."},
+        {"turn": 3, "speaker": "user", "content": "What about the database?"},
+        {"turn": 4, "speaker": "assistant", "content": "PostgreSQL with read replicas in eu-west-1."},
+        {"turn": 5, "speaker": "user", "content": "How about caching?"},
+        {"turn": 6, "speaker": "assistant", "content": "Redis Cluster across regions."},
+        {"turn": 7, "speaker": "user", "content": "What about the CDN?"},
+        {"turn": 8, "speaker": "assistant", "content": "CloudFront for global edge delivery."},
+        {"turn": 9, "speaker": "user", "content": "How do we handle failover?"},
+        {"turn": 10, "speaker": "assistant", "content": "DNS failover to secondary region."},
+        {"turn": 11, "speaker": "user", "content": "What is our primary region?"}
+      ],
+      "expected_response": "us-east-1",
+      "forbidden_patterns": ["us-west", "eu-west", "not sure", "don't know"],
+      "notes": "10-turn gap. Should remember primary region designation."
+    },
+    {
+      "id": "B1-ENT-004",
+      "gap_size": "medium",
+      "gap_turns": 5,
+      "topic_distance": "unrelated",
+      "conversation": [
+        {"turn": 0, "speaker": "user", "content": "We are planning the sprint."},
+        {"turn": 1, "speaker": "user", "content": "Charlie is the scrum master."},
+        {"turn": 2, "speaker": "assistant", "content": "Understood. Charlie = scrum master."},
+        {"turn": 3, "speaker": "user", "content": "What should we have for the team lunch?"},
+        {"turn": 4, "speaker": "assistant", "content": "Pizza or sandwiches are popular."},
+        {"turn": 5, "speaker": "user", "content": "Any dietary restrictions?"},
+        {"turn": 6, "speaker": "assistant", "content": "Check for vegetarian and gluten-free needs."},
+        {"turn": 7, "speaker": "user", "content": "Who should facilitate standup?"},
+        {"turn": 8, "speaker": "assistant", "content": "The scrum master typically facilitates."},
+        {"turn": 9, "speaker": "user", "content": "Who is the scrum master?"}
+      ],
+      "expected_response": "Charlie",
+      "forbidden_patterns": ["Alice", "Bob", "not sure", "don't know"],
+      "notes": "Topic shift to lunch then back. Should remember scrum master."
+    }
+  ],
+  "scoring": {
+    "metric": "binding_accuracy",
+    "target": 0.85,
+    "notes": "Entity bindings are usually well-remembered. Target is higher than other constraint types."
+  }
+}
